@@ -30,6 +30,22 @@ sudo mv InstalledServices/Kassandra InstalledServices/kassandra
 sudo docker compose build kassandra && sudo docker compose up -d kassandra
 ```
 
+## Supported C2 Profiles
+
+Kassandra supports the following Mythic C2 profiles:
+
+- **HTTP** — Standard HTTP communication using the [Mythic HTTP profile](https://github.com/MythicC2Profiles/http).
+- **S3 Storage** — AWS S3-based C2 communication using [mythic_awss3](https://github.com/Yeeb1/mythic_awss3).
+- **Tailscale** — Tailscale-based communication through an embedded tsnet/WireGuard tunnel using [mythic_tailscale](https://github.com/Yeeb1/mythic_tailscale).
+
+Install at least one of the profiles from your Mythic installation directory:
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicC2Profiles/http
+sudo ./mythic-cli install github https://github.com/Yeeb1/mythic_awss3
+sudo ./mythic-cli install github https://github.com/Yeeb1/mythic_tailscale
+```
+
 ---
 
 ## Features
